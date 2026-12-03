@@ -182,13 +182,15 @@ resource "google_bigquery_table" "simsplit_crm_sends" {
   schema = jsonencode([
     { name = "sent_at", type = "TIMESTAMP", mode = "REQUIRED" },
     { name = "message_id", type = "STRING", mode = "REQUIRED" },
-    { name = "source", type = "STRING", mode = "REQUIRED", description = "trigger, schedule or campaign" },
+    { name = "source", type = "STRING", mode = "REQUIRED", description = "trigger, schedule, campaign or system" },
     { name = "source_id", type = "STRING", mode = "REQUIRED" },
     { name = "category", type = "STRING", mode = "REQUIRED" },
     { name = "uid", type = "STRING", mode = "REQUIRED" },
     { name = "platform", type = "STRING", mode = "REQUIRED" },
     { name = "locale", type = "STRING", mode = "REQUIRED" },
     { name = "result", type = "STRING", mode = "REQUIRED", description = "sent, invalid_token or failed" },
+    # Nullable and last: BigQuery adds it in place. Null on rows written before it.
+    { name = "device_id", type = "STRING", mode = "NULLABLE", description = "the device sent to; with message_id and uid, the row's key" },
   ])
 }
 
