@@ -30,6 +30,7 @@ Valid `STACK` values:
 - `terraform/gcp/simsplit-as-se1-dev`
 - `terraform/gcp/dataplatform-as-se1-prd`
 - `terraform/gcp/dataplatform-as-se1-dev`
+- `terraform/gcp/mazino2d-as-se1-sigma`
 - `terraform/cloudflare`
 - `terraform/infisical`
 - `terraform/grafana/stack`
@@ -86,6 +87,7 @@ State lives in GCS: `gs://mazino2d-as-se1-eac-tfstate/state/<stack path under te
 | `terraform/gcp/simsplit-as-se1-dev` | Dev Firebase backend for sim-split (Auth, Firestore, Hosting `simsplit-as-se1-dev.web.app`, Play app `com.mazino2d.simsplit.dev`), budget and billing kill switch |
 | `terraform/gcp/dataplatform-as-se1-prd` | BigQuery warehouse for data-platform, keyless GitHub Actions access, budget and billing kill switch |
 | `terraform/gcp/dataplatform-as-se1-dev` | Dev BigQuery warehouse for data-platform (sim-split dev telemetry, dev Firestore copy, fake data), keyless GitHub Actions access, budget and billing kill switch |
+| `terraform/gcp/mazino2d-as-se1-sigma` | Text-to-Speech for sigma-studio's narration, keyless GitHub Actions access, budget and billing kill switch (billing account `mazino2d`) |
 | `terraform/cloudflare` | Cloudflare account-owned Workers deploy tokens per app repo (handed to repos via `terraform/github`) |
 | `terraform/infisical` | Infisical projects, identities, folders |
 | `terraform/grafana/stack` | Grafana Cloud stack, access policies, service accounts |
