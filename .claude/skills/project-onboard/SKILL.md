@@ -38,6 +38,11 @@ Print these for the user with the IDs filled in; do not run them.
    grant it `roles/owner`. No key.
 3. For a new billing account only: grant `terraform@mazino2d-as-se1-eac`
    `roles/billing.admin` on it (the one binding Terraform cannot grant itself).
+4. Per project, `terraform/gcp/_docs/setup.md` § 3 "Bootstrap before the first
+   plan": create `terraform-plan` with its roles, bind both service accounts to
+   the eac workload identity pool, and seed an empty state. Without these, the
+   stack's first pull request plan cannot sign in or cannot create its state,
+   and its first apply cannot sign in. PR 2 imports what was made here.
 
 Wait until the user confirms they are done.
 
@@ -63,7 +68,7 @@ and strip what the new product doesn't use:
 | `_providers.tf` | `required_version = "~> 1.14"`, pinned providers, `backend "gcs"` with `prefix = "state/gcp/<project>"`, locals `project_id`, `region`, `billing_account_id`, `google` provider with `user_project_override` |
 | `_variables.tf` | `budget_amount` and any product input; secrets `sensitive = true`, no default |
 | `_outputs.tf` | only what another stack reads (`terraform/github` for repo variables) |
-| `_import.tf` | `import` for `module.project.google_project.this` (and anything else made by hand); delete the blocks once applied |
+| `_import.tf` | `import` for `module.project.google_project.this`, and for the plan identity and workload identity bindings from Step 2 (see `terraform/gcp/mazino2d-as-se1-sigma`'s first version); delete the blocks once applied |
 | `project.tf` | `module "project"` from `./_modules/gcp-project` with the services list, each group commented with why |
 | `budget.tf`, `kill_switch.tf`, `_functions/billing_kill_switch/` | copied unchanged; budget on `local.billing_account_id` |
 | `terraform_wif.tf` | copied from `terraform/gcp/simsplit-as-se1-dev/terraform_wif.tf`: `roles/iam.workloadIdentityUser` on `terraform@<project>` for `refs/heads/main` in the eac `github` pool, and the read-only `terraform-plan` service account bound for the whole repo (its `import` goes in `_import.tf` if a binding was made by hand) |

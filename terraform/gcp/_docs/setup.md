@@ -43,6 +43,35 @@ State lives in `gs://mazino2d-as-se1-eac-tfstate` under the prefix `state/gcp/<p
 3. Add `"terraform/gcp/<project-id>": "terraform@<project-id>.iam.gserviceaccount.com"` to `gcp-service-accounts` and the matching `terraform-plan@` entry to `gcp-plan-service-accounts` in `.github/workflows/terraform.yml`, so CI applies and plans the stack as that project's service accounts.
 4. Add `terraform/gcp/<project-id>` to the `stack` choices of the manual run (`workflow_dispatch`) in the same file. Plan and apply on push and pull request find stacks on their own (every directory under `terraform/` holding `*.tf`, `_modules` excluded), so only the manual run needs the entry.
 
+### Bootstrap before the first plan
+
+Pull request plans sign in as `terraform-plan@<project-id>` and the first apply as `terraform@<project-id>`, but both the plan identity and the workload identity bindings are created by the stack itself. A new project therefore needs, once and by hand, before its stack's first pull request:
+
+```bash
+P=<project-id>
+POOL=principalSet://iam.googleapis.com/projects/725985974531/locations/global/workloadIdentityPools/github
+
+# The read-only plan identity, with the roles in terraform_wif.tf
+gcloud iam service-accounts create terraform-plan --display-name="Terraform plan (everything-as-code CI)" --project=$P
+for r in roles/viewer roles/iam.securityReviewer roles/serviceusage.apiKeysViewer roles/serviceusage.serviceUsageConsumer roles/storage.objectViewer; do
+  gcloud projects add-iam-policy-binding $P --member="serviceAccount:terraform-plan@$P.iam.gserviceaccount.com" --role=$r --condition=None -q >/dev/null
+done
+
+# main applies as terraform@, any everything-as-code pull request plans as terraform-plan@
+gcloud iam service-accounts add-iam-policy-binding terraform@$P.iam.gserviceaccount.com --project=$P \
+  --role=roles/iam.workloadIdentityUser --member="$POOL/attribute.ref/refs/heads/main"
+gcloud iam service-accounts add-iam-policy-binding terraform-plan@$P.iam.gserviceaccount.com --project=$P \
+  --role=roles/iam.workloadIdentityUser --member="$POOL/attribute.repository/mazino2d/everything-as-code"
+
+# An empty state: with none, the first plan must lock and write one, which the
+# read-only plan identity cannot. The generation precondition never overwrites.
+printf '{"version":4,"terraform_version":"%s","serial":0,"lineage":"%s","outputs":{},"resources":[],"check_results":null}\n' \
+  "$(terraform version -json | jq -r .terraform_version)" "$(uuidgen | tr A-Z a-z)" > /tmp/empty.tfstate
+gcloud storage cp /tmp/empty.tfstate gs://mazino2d-as-se1-eac-tfstate/state/gcp/$P/default.tfstate --if-generation-match=0
+```
+
+Then import what was made by hand in the stack's `_import.tf` (section 4): `google_service_account.terraform_plan`, `google_project_iam_member.terraform_plan[...]` (one per role, an `import` block with `for_each = local.terraform_plan_roles` covers them), `google_service_account_iam_member.terraform_wif` and `terraform_plan_wif`.
+
 ### Variables
 
 Secret and input variables are one JSON file in the same bucket, `secrets/gcp/<project-id>.tfvars.json`:
