@@ -34,6 +34,13 @@ variable "sigma_studio_youtube_oauth" {
   description = "sigma-studio's YouTube credentials, the JSON printed by `npm run youtube:auth` in sigma-studio (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
 }
 
+variable "sigma_studio_facebook" {
+  type        = string
+  sensitive   = true
+  default     = null
+  description = "sigma-studio's Facebook Page id and token, the JSON printed by `npm run facebook:auth` in sigma-studio (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
+}
+
 variable "a3spy_owner_telegram_id" {
   type        = string
   sensitive   = true
