@@ -11,9 +11,9 @@ module "project" {
     "iamcredentials.googleapis.com",
     # Narration for sigma-studio's episodes
     "texttospeech.googleapis.com",
-    # Publishing to YouTube Shorts on release tags (youtube.tf)
+    # sigma-studio's YouTube uploads: its OAuth client lives in this project,
+    # so the calls count against this project's YouTube quota
     "youtube.googleapis.com",
-    "secretmanager.googleapis.com",
     # Budget alerts and the billing kill switch (budget.tf, kill_switch.tf)
     "cloudbilling.googleapis.com",
     "billingbudgets.googleapis.com",

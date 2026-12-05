@@ -250,3 +250,62 @@ resource "github_actions_variable" "sigma_studio" {
   variable_name = each.key
   value         = each.value
 }
+
+# Release tags (one per episode, e.g. ds-s01e01) upload to the YouTube channel
+# from the `youtube` environment, the only place its credentials live: pull
+# request runs cannot reach them. Pushing the tag is the go-ahead, so only
+# repo admins may create, move or delete one.
+resource "github_repository_environment" "sigma_studio_youtube" {
+  repository        = module.sigma_studio.name
+  environment       = "youtube"
+  can_admins_bypass = true
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "sigma_studio_youtube_episode_tags" {
+  repository  = module.sigma_studio.name
+  environment = github_repository_environment.sigma_studio_youtube.environment
+  tag_pattern = "*-s??e??"
+}
+
+# The channel's OAuth client and refresh token, from a one-time browser
+# sign-in (npm run youtube:auth in sigma-studio); set in
+# secrets/github.tfvars.json (make secrets-edit STACK=terraform/github).
+resource "github_actions_environment_secret" "sigma_studio_youtube_oauth" {
+  count       = var.sigma_studio_youtube_oauth != null ? 1 : 0
+  repository  = module.sigma_studio.name
+  environment = github_repository_environment.sigma_studio_youtube.environment
+  secret_name = "YOUTUBE_OAUTH"
+  value       = var.sigma_studio_youtube_oauth
+}
+
+resource "github_repository_ruleset" "sigma_studio_episode_tags" {
+  repository  = module.sigma_studio.name
+  name        = "episode tags"
+  target      = "tag"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["refs/tags/*-s??e??"]
+      exclude = []
+    }
+  }
+
+  rules {
+    creation         = true
+    update           = true
+    deletion         = true
+    non_fast_forward = true
+  }
+
+  bypass_actors {
+    actor_id    = 5 # the repository admin role
+    actor_type  = "RepositoryRole"
+    bypass_mode = "always"
+  }
+}
