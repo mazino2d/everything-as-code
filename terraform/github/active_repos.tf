@@ -141,9 +141,6 @@ module "sigma_studio" {
   description = "Explainer videos as code: data science first, more topics later"
   visibility  = "public"
   topics      = ["video-as-code", "data-science", "education", "explainer"]
-
-  # Created empty: GitHub cannot set the default branch or protect it until the first push.
-  initialized = false
 }
 
 # Default community health files (SECURITY.md, ...) for every repo without its own.
