@@ -230,3 +230,23 @@ resource "github_actions_secret" "a3spy_telegram_webhook_secret" {
   secret_name = "TELEGRAM_WEBHOOK_SECRET"
   value       = random_password.a3spy_telegram_webhook_secret.result
 }
+
+# -------------------------------------------------------------------
+# sigma-studio
+# -------------------------------------------------------------------
+
+# One environment, so plain repository variables; empty until
+# terraform/gcp/mazino2d-as-se1-sigma has applied.
+resource "github_actions_variable" "sigma_studio" {
+  for_each = {
+    for name, value in {
+      GCP_PROJECT_ID                 = try(data.terraform_remote_state.sigma.outputs.sigma_studio_ci.project_id, null)
+      GCP_WORKLOAD_IDENTITY_PROVIDER = try(data.terraform_remote_state.sigma.outputs.sigma_studio_ci.workload_identity_provider, null)
+      GCP_SERVICE_ACCOUNT            = try(data.terraform_remote_state.sigma.outputs.sigma_studio_ci.service_account, null)
+    } : name => value if value != null
+  }
+
+  repository    = module.sigma_studio.name
+  variable_name = each.key
+  value         = each.value
+}

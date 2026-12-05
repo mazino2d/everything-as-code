@@ -34,6 +34,20 @@ data "terraform_remote_state" "dataplatform_dev" {
   }
 }
 
+# Keyless Text-to-Speech access for sigma-studio's renders.
+data "terraform_remote_state" "sigma" {
+  backend = "gcs"
+
+  config = {
+    bucket = "mazino2d-as-se1-eac-tfstate"
+    prefix = "state/gcp/mazino2d-as-se1-sigma"
+  }
+
+  defaults = {
+    sigma_studio_ci = null
+  }
+}
+
 # reCAPTCHA site key for App Check on web, built into sim-split's web release
 # (firebase_deploy.yml), and the deploy identity for the prd environment.
 data "terraform_remote_state" "simsplit" {
