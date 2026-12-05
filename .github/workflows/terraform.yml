@@ -30,6 +30,7 @@ on:
           - terraform/gcp/simsplit-as-se1-dev
           - terraform/gcp/dataplatform-as-se1-prd
           - terraform/gcp/dataplatform-as-se1-dev
+          - terraform/gcp/mazino2d-as-se1-sigma
           - terraform/cloudflare
           - terraform/infisical
           - terraform/grafana/stack
@@ -62,6 +63,7 @@ jobs:
           "terraform/gcp/simsplit-as-se1-prd": "terraform@simsplit-as-se1-prd.iam.gserviceaccount.com",
           "terraform/gcp/dataplatform-as-se1-dev": "terraform@dataplatform-as-se1-dev.iam.gserviceaccount.com",
           "terraform/gcp/dataplatform-as-se1-prd": "terraform@dataplatform-as-se1-prd.iam.gserviceaccount.com",
+          "terraform/gcp/mazino2d-as-se1-sigma": "terraform@mazino2d-as-se1-sigma.iam.gserviceaccount.com",
           "terraform/k8s/mazino2d-as-se1-dev": "terraform@mazino2d-as-se1-dev.iam.gserviceaccount.com"
         }
       gcp-plan-service-account: terraform-plan@mazino2d-as-se1-eac.iam.gserviceaccount.com
@@ -72,6 +74,7 @@ jobs:
           "terraform/gcp/simsplit-as-se1-prd": "terraform-plan@simsplit-as-se1-prd.iam.gserviceaccount.com",
           "terraform/gcp/dataplatform-as-se1-dev": "terraform-plan@dataplatform-as-se1-dev.iam.gserviceaccount.com",
           "terraform/gcp/dataplatform-as-se1-prd": "terraform-plan@dataplatform-as-se1-prd.iam.gserviceaccount.com",
+          "terraform/gcp/mazino2d-as-se1-sigma": "terraform-plan@mazino2d-as-se1-sigma.iam.gserviceaccount.com",
           "terraform/k8s/mazino2d-as-se1-dev": "terraform-plan@mazino2d-as-se1-dev.iam.gserviceaccount.com"
         }
       plan-lock: false
