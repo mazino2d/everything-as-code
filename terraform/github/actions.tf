@@ -310,6 +310,33 @@ resource "github_actions_environment_secret" "sigma_studio_facebook" {
   value       = var.sigma_studio_facebook
 }
 
+# And for TikTok: the `tiktok` environment holds the app's client and the
+# account's refresh token (npm run tiktok:auth in sigma-studio).
+resource "github_repository_environment" "sigma_studio_tiktok" {
+  repository        = module.sigma_studio.name
+  environment       = "tiktok"
+  can_admins_bypass = true
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "sigma_studio_tiktok_episode_tags" {
+  repository  = module.sigma_studio.name
+  environment = github_repository_environment.sigma_studio_tiktok.environment
+  tag_pattern = "*-s??e??"
+}
+
+resource "github_actions_environment_secret" "sigma_studio_tiktok_oauth" {
+  count       = var.sigma_studio_tiktok_oauth != null ? 1 : 0
+  repository  = module.sigma_studio.name
+  environment = github_repository_environment.sigma_studio_tiktok.environment
+  secret_name = "TIKTOK_OAUTH"
+  value       = var.sigma_studio_tiktok_oauth
+}
+
 resource "github_repository_ruleset" "sigma_studio_episode_tags" {
   repository  = module.sigma_studio.name
   name        = "episode tags"
