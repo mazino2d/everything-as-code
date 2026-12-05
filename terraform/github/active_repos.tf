@@ -141,6 +141,13 @@ module "sigma_studio" {
   description = "Explainer videos as code: data science first, more topics later"
   visibility  = "public"
   topics      = ["video-as-code", "data-science", "education", "explainer"]
+
+  # `gate` passes when rendering passed or was skipped (docs-only PRs).
+  branch_protection = {
+    required_status_checks = {
+      contexts = ["gate"]
+    }
+  }
 }
 
 # Default community health files (SECURITY.md, ...) for every repo without its own.
