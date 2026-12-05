@@ -27,6 +27,13 @@ variable "a3spy_telegram_bot_token" {
   description = "a3spy bot token from @BotFather (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
 }
 
+variable "sigma_studio_youtube_oauth" {
+  type        = string
+  sensitive   = true
+  default     = null
+  description = "sigma-studio's YouTube credentials, the JSON printed by `npm run youtube:auth` in sigma-studio (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
+}
+
 variable "a3spy_owner_telegram_id" {
   type        = string
   sensitive   = true
