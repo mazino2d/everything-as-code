@@ -142,6 +142,13 @@ module "sigma_studio" {
   visibility  = "public"
   topics      = ["video-as-code", "data-science", "education", "explainer"]
 
+  # docs/ as a site (privacy policy, terms), at mazino2d.github.io/sigma-studio:
+  # platforms that must verify the URLs (TikTok) cannot verify github.com.
+  pages = {
+    branch = "main"
+    path   = "/docs"
+  }
+
   # `gate` passes when rendering passed or was skipped (docs-only PRs).
   branch_protection = {
     required_status_checks = {
