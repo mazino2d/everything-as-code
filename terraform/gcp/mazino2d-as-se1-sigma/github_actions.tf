@@ -17,6 +17,7 @@ resource "google_iam_workload_identity_pool_provider" "sigma_studio" {
     "google.subject"       = "assertion.sub"
     "attribute.repository" = "assertion.repository"
     "attribute.ref"        = "assertion.ref"
+    "attribute.ref_type"   = "assertion.ref_type"
   }
   attribute_condition = "assertion.repository == 'mazino2d/sigma-studio'"
 
