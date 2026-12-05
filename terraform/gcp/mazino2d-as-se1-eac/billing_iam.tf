@@ -13,7 +13,7 @@ locals {
 
   # Billing account => projects whose terraform service account uses it.
   billing_account_projects = {
-    mazino2d      = ["mazino2d-as-se1-eac", "mazino2d-as-se1-dev"]
+    mazino2d      = ["mazino2d-as-se1-eac", "mazino2d-as-se1-dev", "mazino2d-as-se1-sigma"]
     sim_split     = ["simsplit-as-se1-dev", "simsplit-as-se1-prd"]
     data_platform = ["dataplatform-as-se1-dev", "dataplatform-as-se1-prd"]
   }

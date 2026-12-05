@@ -11,6 +11,7 @@ locals {
     "simsplit-as-se1-prd",
     "dataplatform-as-se1-dev",
     "dataplatform-as-se1-prd",
+    "mazino2d-as-se1-sigma",
   ]
 
   terraform_service_accounts      = toset([for project in local.terraform_projects : "terraform@${project}.iam.gserviceaccount.com"])
