@@ -272,6 +272,14 @@ resource "github_repository_environment_deployment_policy" "sigma_studio_youtube
   tag_pattern = "*-s??e??"
 }
 
+# main applies the channel's own settings (description, banner) from
+# channels/ in sigma-studio. main only changes through reviewed pull requests.
+resource "github_repository_environment_deployment_policy" "sigma_studio_youtube_main" {
+  repository     = module.sigma_studio.name
+  environment    = github_repository_environment.sigma_studio_youtube.environment
+  branch_pattern = "main"
+}
+
 # The channel's OAuth client and refresh token, from a one-time browser
 # sign-in (npm run youtube:auth in sigma-studio); set in
 # secrets/github.tfvars.json (make secrets-edit STACK=terraform/github).
