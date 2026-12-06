@@ -41,20 +41,6 @@ variable "sigma_studio_facebook" {
   description = "sigma-studio's Facebook Page id and token, the JSON printed by `npm run facebook:auth` in sigma-studio (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
 }
 
-variable "sigma_studio_tiktok_oauth" {
-  type        = string
-  sensitive   = true
-  default     = null
-  description = "sigma-studio's TikTok client and refresh token, the JSON printed by `npm run tiktok:auth` in sigma-studio (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
-}
-
-variable "sigma_studio_tiktok_sessionid" {
-  type        = string
-  sensitive   = true
-  default     = null
-  description = "The TikTok account's `sessionid` cookie, which sigma-studio uses to post through TikTok's website (docs/tiktok.md in sigma-studio; set in secrets/github.tfvars.json)"
-}
-
 variable "a3spy_owner_telegram_id" {
   type        = string
   sensitive   = true
