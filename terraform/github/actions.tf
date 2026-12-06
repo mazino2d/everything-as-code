@@ -302,6 +302,14 @@ resource "github_repository_environment_deployment_policy" "sigma_studio_faceboo
   tag_pattern = "*-s??e??"
 }
 
+# main applies the Page's own settings (bio, website) from channels/ in
+# sigma-studio. main only changes through reviewed pull requests.
+resource "github_repository_environment_deployment_policy" "sigma_studio_facebook_main" {
+  repository     = module.sigma_studio.name
+  environment    = github_repository_environment.sigma_studio_facebook.environment
+  branch_pattern = "main"
+}
+
 resource "github_actions_environment_secret" "sigma_studio_facebook" {
   count       = var.sigma_studio_facebook != null ? 1 : 0
   repository  = module.sigma_studio.name
