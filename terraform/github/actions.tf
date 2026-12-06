@@ -269,7 +269,7 @@ resource "github_repository_environment" "sigma_studio_youtube" {
 resource "github_repository_environment_deployment_policy" "sigma_studio_youtube_episode_tags" {
   repository  = module.sigma_studio.name
   environment = github_repository_environment.sigma_studio_youtube.environment
-  tag_pattern = "*-s??e??"
+  tag_pattern = "*" # every tag is an episode id (admins only, below)
 }
 
 # main applies the channel's own settings (description, banner) from
@@ -307,7 +307,7 @@ resource "github_repository_environment" "sigma_studio_facebook" {
 resource "github_repository_environment_deployment_policy" "sigma_studio_facebook_episode_tags" {
   repository  = module.sigma_studio.name
   environment = github_repository_environment.sigma_studio_facebook.environment
-  tag_pattern = "*-s??e??"
+  tag_pattern = "*" # every tag is an episode id (admins only, below)
 }
 
 # main applies the Page's own settings (bio, website) from channels/ in
@@ -334,7 +334,9 @@ resource "github_repository_ruleset" "sigma_studio_episode_tags" {
 
   conditions {
     ref_name {
-      include = ["refs/tags/*-s??e??"]
+      # Every tag is an episode id (e.g. bayes-fraud-alert) and releases it,
+      # so only admins may create, move or delete any tag.
+      include = ["~ALL"]
       exclude = []
     }
   }
