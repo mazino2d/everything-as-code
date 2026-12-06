@@ -353,6 +353,17 @@ resource "github_actions_environment_secret" "sigma_studio_tiktok_oauth" {
   value       = var.sigma_studio_tiktok_oauth
 }
 
+# The account's website session (a signed-in browser's `sessionid` cookie):
+# sigma-studio posts through TikTok's website with it, and falls back to the
+# inbox above when that fails. It is full access to the account.
+resource "github_actions_environment_secret" "sigma_studio_tiktok_sessionid" {
+  count       = var.sigma_studio_tiktok_sessionid != null ? 1 : 0
+  repository  = module.sigma_studio.name
+  environment = github_repository_environment.sigma_studio_tiktok.environment
+  secret_name = "TIKTOK_SESSIONID"
+  value       = var.sigma_studio_tiktok_sessionid
+}
+
 resource "github_repository_ruleset" "sigma_studio_episode_tags" {
   repository  = module.sigma_studio.name
   name        = "episode tags"
