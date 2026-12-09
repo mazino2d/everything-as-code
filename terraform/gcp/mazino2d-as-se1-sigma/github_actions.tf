@@ -44,3 +44,11 @@ resource "google_project_iam_member" "gha_sigma_studio" {
   role    = "roles/serviceusage.serviceUsageConsumer"
   member  = "serviceAccount:${google_service_account.gha_sigma_studio.email}"
 }
+
+# The Gemini voices (gemini-2.5-*-tts) are served by Vertex AI, which does
+# check IAM: Vertex AI User lets the release workflow call them.
+resource "google_project_iam_member" "gha_sigma_studio_vertex" {
+  project = module.project.project_id
+  role    = "roles/aiplatform.user"
+  member  = "serviceAccount:${google_service_account.gha_sigma_studio.email}"
+}

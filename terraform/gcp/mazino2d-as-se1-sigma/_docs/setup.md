@@ -2,9 +2,11 @@
 
 Narration for [sigma-studio](https://github.com/mazino2d/sigma-studio): its GitHub
 Actions call Text-to-Speech here, keylessly, on pull requests (previews) and tags
-(final renders). There is one environment. The target cost is zero (Text-to-Speech's
-free tier); a budget emails at 50 % and 100 %, and a kill switch unlinks billing once
-actual cost reaches it.
+(final renders). There is one environment. The voice is a Gemini one
+(`gemini-2.5-flash-tts`, served through Vertex AI), which has no free tier but costs
+about 1–2 US cents per minute of narration, and narration is cached by content; a
+budget emails at 50 % and 100 %, and a kill switch unlinks billing once actual cost
+reaches it.
 
 Some steps have no Terraform or API support and are done by hand, once.
 

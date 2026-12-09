@@ -9,8 +9,10 @@ module "project" {
     # Workload Identity Federation for sigma-studio's GitHub Actions (github_actions.tf)
     "sts.googleapis.com",
     "iamcredentials.googleapis.com",
-    # Narration for sigma-studio's episodes
+    # Narration for sigma-studio's episodes: Text-to-Speech serves the Gemini
+    # voices (gemini-2.5-*-tts), which run on Vertex AI
     "texttospeech.googleapis.com",
+    "aiplatform.googleapis.com",
     # sigma-studio's YouTube uploads: its OAuth client lives in this project,
     # so the calls count against this project's YouTube quota
     "youtube.googleapis.com",
