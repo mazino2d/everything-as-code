@@ -4,5 +4,6 @@ output "sigma_studio_ci" {
     project_id                 = module.project.project_id
     workload_identity_provider = google_iam_workload_identity_pool_provider.sigma_studio.name
     service_account            = google_service_account.gha_sigma_studio.email
+    voice_bucket               = google_storage_bucket.voice.name
   }
 }
