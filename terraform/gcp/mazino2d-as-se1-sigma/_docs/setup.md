@@ -4,7 +4,9 @@ Narration for [sigma-studio](https://github.com/mazino2d/sigma-studio): its GitH
 Actions call Text-to-Speech here, keylessly, on pull requests (previews) and tags
 (final renders). There is one environment. The voice is a Gemini one
 (`gemini-2.5-flash-tts`, served through Vertex AI), which has no free tier but costs
-about 1–2 US cents per minute of narration, and narration is cached by content; a
+about 1–2 US cents per minute of narration. Every take is kept in the
+`mazino2d-as-se1-sigma-voice` bucket (`voice.tf`): previews make the missing ones,
+releases only read them, so a released video has the take reviewed in its PR. A
 budget emails at 50 % and 100 %, and a kill switch unlinks billing once actual cost
 reaches it.
 
