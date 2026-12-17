@@ -47,3 +47,10 @@ variable "a3spy_owner_telegram_id" {
   default     = null
   description = "Telegram user id allowed to send a3spy announcements with /announce (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
 }
+
+variable "sigma_studio_telegram" {
+  type        = string
+  sensitive   = true
+  default     = null
+  description = "sigma-studio's preview notifications: JSON {\"token\": bot token from @BotFather, \"chat_id\": the owner's chat} (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
+}

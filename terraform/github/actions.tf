@@ -354,3 +354,13 @@ resource "github_repository_ruleset" "sigma_studio_episode_tags" {
     bypass_mode = "always"
   }
 }
+
+# sigma-studio's pull request previews send the rendered video to the owner on
+# Telegram for review; set in secrets/github.tfvars.json (make secrets-edit
+# STACK=terraform/github). Fork PRs get no secrets, so they never send.
+resource "github_actions_secret" "sigma_studio_telegram" {
+  count       = var.sigma_studio_telegram != null ? 1 : 0
+  repository  = module.sigma_studio.name
+  secret_name = "TELEGRAM"
+  value       = var.sigma_studio_telegram
+}
