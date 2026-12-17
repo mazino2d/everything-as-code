@@ -1,6 +1,6 @@
 # Keyless auth for mazino2d/sigma-studio's GitHub Actions: preview renders on
-# same-repo PRs and final renders on tags both narrate with Text-to-Speech, so
-# any ref is allowed. Fork PRs get no OIDC token.
+# same-repo PRs and final renders on tags both use the voice bucket, so any ref
+# is allowed. Fork PRs get no OIDC token.
 resource "google_iam_workload_identity_pool" "github" {
   project                   = module.project.project_id
   workload_identity_pool_id = "github"
@@ -37,18 +37,4 @@ resource "google_service_account_iam_member" "gha_sigma_studio_wif" {
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/mazino2d/sigma-studio"
 }
 
-# Text-to-Speech has no IAM role of its own: a caller only needs to bill the
-# request to this project.
-resource "google_project_iam_member" "gha_sigma_studio" {
-  project = module.project.project_id
-  role    = "roles/serviceusage.serviceUsageConsumer"
-  member  = "serviceAccount:${google_service_account.gha_sigma_studio.email}"
-}
-
-# The Gemini voices (gemini-2.5-*-tts) are served by Vertex AI, which does
-# check IAM: Vertex AI User lets the release workflow call them.
-resource "google_project_iam_member" "gha_sigma_studio_vertex" {
-  project = module.project.project_id
-  role    = "roles/aiplatform.user"
-  member  = "serviceAccount:${google_service_account.gha_sigma_studio.email}"
-}
+# Its only access is the voice bucket (voice.tf): it can call no billed API.

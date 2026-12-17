@@ -1,7 +1,7 @@
 # Narration takes for sigma-studio, kept once they are made: a PR's preview
 # synthesises the scenes missing here and stores them, and the tag build only
 # downloads them, so what goes live is the take reviewed in the preview
-# (Gemini voices give a different take on every call).
+# (a new take can differ).
 # us-central1 keeps it inside the Cloud Storage free tier (5 GB; an episode's
 # takes are a few MB).
 resource "google_storage_bucket" "voice" {

@@ -9,10 +9,10 @@ module "project" {
     # Workload Identity Federation for sigma-studio's GitHub Actions (github_actions.tf)
     "sts.googleapis.com",
     "iamcredentials.googleapis.com",
-    # Narration for sigma-studio's episodes: Text-to-Speech serves the Gemini
-    # voices (gemini-2.5-*-tts), which run on Vertex AI
-    "texttospeech.googleapis.com",
-    "aiplatform.googleapis.com",
+    # texttospeech and aiplatform (the Gemini voices) were removed on
+    # 2026-12-18: sigma-studio narrates with VieNeu-TTS on its runner. The
+    # module never disables a service it stops managing, so both were
+    # disabled by hand (_docs/setup.md).
     # sigma-studio's YouTube uploads: its OAuth client lives in this project,
     # so the calls count against this project's YouTube quota
     "youtube.googleapis.com",
