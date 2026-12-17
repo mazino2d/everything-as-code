@@ -1,10 +1,11 @@
 # mazino2d-as-se1-sigma setup
 
-Narration for [sigma-studio](https://github.com/mazino2d/sigma-studio): its GitHub
-Actions call Text-to-Speech here, keylessly, on pull requests (previews) and tags
-(final renders). There is one environment. The voice is a Gemini one
-(`gemini-2.5-flash-tts`, served through Vertex AI), which has no free tier but costs
-about 1–2 US cents per minute of narration. Every take is kept in the
+Narration takes for [sigma-studio](https://github.com/mazino2d/sigma-studio): its
+GitHub Actions use the voice bucket here, keylessly, on pull requests (previews)
+and tags (final renders). There is one environment. The narration itself is made
+by VieNeu-TTS on the runner, for free. Until 2026-12-18 it was a Gemini voice
+(Text-to-Speech via Vertex AI, billed per call); see "Disabled APIs" below.
+Every take is kept in the
 `mazino2d-as-se1-sigma-voice` bucket (`voice.tf`): previews make the missing ones,
 releases only read them, so a released video has the take reviewed in its PR. A
 budget emails at 50 % and 100 %, and a kill switch unlinks billing once actual cost
@@ -40,3 +41,17 @@ this stack.
 The kill switch works as in
 [dataplatform-as-se1-prd](../../dataplatform-as-se1-prd/_docs/setup.md). To recover
 after it fires, re-run apply on `terraform/gcp/mazino2d-as-se1-sigma`.
+
+## 4. Disabled APIs
+
+`texttospeech.googleapis.com` and `aiplatform.googleapis.com` (the Gemini
+voices) were taken out of `project.tf` on 2026-12-18. The project module keeps
+services enabled when it stops managing them (`disable_on_destroy = false`),
+so they were disabled by hand, once:
+
+```bash
+gcloud services disable texttospeech.googleapis.com aiplatform.googleapis.com \
+  --project mazino2d-as-se1-sigma
+```
+
+Check with `gcloud services list --enabled --project mazino2d-as-se1-sigma`.

@@ -1,4 +1,5 @@
-# Text-to-Speech must stay inside its free tier. Billing account admins
+# The project should cost next to nothing (the voice bucket, the kill switch
+# function). Billing account admins
 # get emails at 50 % and 100 %; every update also goes to Pub/Sub, where the
 # kill switch (kill_switch.tf) unlinks billing at 100 %.
 resource "google_pubsub_topic" "billing_alerts" {

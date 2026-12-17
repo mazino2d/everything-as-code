@@ -1,5 +1,5 @@
 # Hard cap: unlinks billing from the project once actual cost reaches the
-# budget. Text-to-Speech (and sigma-studio's renders with it) stops until billing
+# budget. Everything billed here stops until billing
 # is linked again by re-running apply on this stack (see _docs/setup.md).
 # Budget notifications can lag actual spend by hours, so this caps runaway cost
 # rather than guaranteeing zero.

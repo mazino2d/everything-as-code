@@ -34,7 +34,7 @@ data "terraform_remote_state" "dataplatform_dev" {
   }
 }
 
-# Keyless Text-to-Speech access for sigma-studio's renders.
+# Keyless voice-bucket access for sigma-studio's renders.
 data "terraform_remote_state" "sigma" {
   backend = "gcs"
 
