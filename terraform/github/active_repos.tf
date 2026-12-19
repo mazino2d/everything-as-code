@@ -76,7 +76,7 @@ module "data_platform" {
 
   branch_protection = {
     required_status_checks = {
-      contexts = ["lint / gate", "dbt", "docs / gate"]
+      contexts = ["lint / gate", "dbt", "dashboard", "docs / gate"]
     }
   }
 
