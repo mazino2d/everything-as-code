@@ -364,3 +364,33 @@ resource "github_actions_secret" "sigma_studio_telegram" {
   secret_name = "TELEGRAM"
   value       = var.sigma_studio_telegram
 }
+
+# -------------------------------------------------------------------
+# caketool
+# -------------------------------------------------------------------
+
+# GitHub creates github-pages when Pages is set to build from Actions, allowing
+# only main. docs.yml deploys from stable release tags (vX.Y.Z), so the v2.0.0
+# deploy was rejected until v* tags were allowed here.
+resource "github_repository_environment" "caketool_pages" {
+  repository        = module.caketool.name
+  environment       = "github-pages"
+  can_admins_bypass = true
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "caketool_pages_main" {
+  repository     = module.caketool.name
+  environment    = github_repository_environment.caketool_pages.environment
+  branch_pattern = "main"
+}
+
+resource "github_repository_environment_deployment_policy" "caketool_pages_tags" {
+  repository  = module.caketool.name
+  environment = github_repository_environment.caketool_pages.environment
+  tag_pattern = "v*"
+}
