@@ -23,5 +23,7 @@ module "project" {
     "eventarc.googleapis.com",
     "storage.googleapis.com",
     "logging.googleapis.com",
+    # Vertex AI Experiments for caketool training runs (ml_runs.tf)
+    "aiplatform.googleapis.com",
   ]
 }
