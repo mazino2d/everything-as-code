@@ -32,3 +32,11 @@ resource "google_storage_bucket_iam_member" "gha_data_platform_feast_registry" {
   role   = "roles/storage.objectAdmin"
   member = "serviceAccount:${google_service_account.gha_data_platform.email}"
 }
+
+# Feast's GCS registry store opens the bucket first (storage.buckets.get),
+# which objectAdmin does not grant.
+resource "google_storage_bucket_iam_member" "gha_data_platform_feast_registry_bucket" {
+  bucket = google_storage_bucket.feast_registry.name
+  role   = "roles/storage.legacyBucketReader"
+  member = "serviceAccount:${google_service_account.gha_data_platform.email}"
+}
