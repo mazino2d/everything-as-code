@@ -157,6 +157,17 @@ module "sigma_studio" {
   }
 }
 
+module "invest" {
+  source      = "./_modules/github-repository"
+  name        = "invest"
+  description = "Investment analysis: value decides what to look at, technicals decide when. Vietnamese stocks first"
+  visibility  = "public"
+  topics      = ["investing", "value-investing", "technical-analysis", "vietnam", "python"]
+
+  # Empty until the first push; then drop this line and require the CI gate.
+  initialized = false
+}
+
 # Default community health files (SECURITY.md, ...) for every repo without its own.
 module "dot_github" {
   source      = "./_modules/github-repository"
