@@ -34,6 +34,19 @@ output "dashboard_dev" {
   description = "data-platform dev dashboard: Pages project and its URL (read by terraform/github); it deploys with the dashboard token."
 }
 
+output "invest_dashboard" {
+  value = {
+    project = cloudflare_pages_project.invest.name
+    url     = "https://${cloudflare_pages_project.invest.subdomain}"
+    token   = cloudflare_account_token.invest_pages_deployer.value
+  }
+  sensitive   = true
+  description = "invest dashboard: Pages project, its URL and the deploy token (read by terraform/github)."
+
+  # Once the repo knows the project it deploys private pages: the login must be there first.
+  depends_on = [cloudflare_zero_trust_access_application.invest]
+}
+
 output "a3spy_pages_url" {
   value       = "https://${cloudflare_pages_project.a3spy.subdomain}"
   description = "a3spy's short link (Pages project proxying to the a3spy Worker)."

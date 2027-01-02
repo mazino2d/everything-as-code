@@ -391,12 +391,16 @@ resource "github_repository_environment_deployment_policy" "invest_prd_main" {
 # Empty until terraform/gcp/dataplatform-as-se1-prd has applied invest.tf.
 # DATA_BUCKET is a repository variable because the daily job's `if` reads it
 # before the job enters the environment; it stays off until the bucket exists.
+# The dashboard's come from terraform/cloudflare.
 resource "github_actions_variable" "invest" {
   for_each = {
     for name, value in {
       DATA_BUCKET                    = try(data.terraform_remote_state.dataplatform.outputs.invest_ci.bucket, null)
       GCP_WORKLOAD_IDENTITY_PROVIDER = try(data.terraform_remote_state.dataplatform.outputs.invest_ci.workload_identity_provider, null)
       GCP_SERVICE_ACCOUNT            = try(data.terraform_remote_state.dataplatform.outputs.invest_ci.service_account, null)
+      CLOUDFLARE_ACCOUNT_ID          = nonsensitive(local.invest_dashboard != null) ? local.cloudflare_account_id : null
+      DASHBOARD_PROJECT              = try(nonsensitive(local.invest_dashboard.project), null)
+      DASHBOARD_URL                  = try(nonsensitive(local.invest_dashboard.url), null)
     } : name => value if value != null
   }
 
@@ -420,6 +424,14 @@ resource "github_actions_environment_secret" "invest_telegram_chat_id" {
   environment = github_repository_environment.invest_prd.environment
   secret_name = "TELEGRAM_CHAT_ID"
   value       = jsondecode(var.invest_telegram).chat_id
+}
+
+resource "github_actions_environment_secret" "invest_cloudflare_api_token" {
+  count       = nonsensitive(local.invest_dashboard != null) ? 1 : 0
+  repository  = module.invest.name
+  environment = github_repository_environment.invest_prd.environment
+  secret_name = "CLOUDFLARE_API_TOKEN"
+  value       = local.invest_dashboard.token
 }
 
 # -------------------------------------------------------------------
