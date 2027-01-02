@@ -160,7 +160,7 @@ module "sigma_studio" {
 module "invest" {
   source      = "./_modules/github-repository"
   name        = "invest"
-  description = "Investment analysis: value decides what to look at, technicals decide when. Vietnamese stocks first"
+  description = "A data platform for investment analysis: prices and related data for dashboards, alerts and research"
   visibility  = "public"
   topics      = ["investing", "value-investing", "technical-analysis", "vietnam", "python"]
 
