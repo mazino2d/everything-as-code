@@ -164,8 +164,11 @@ module "invest" {
   visibility  = "public"
   topics      = ["investing", "value-investing", "technical-analysis", "vietnam", "python"]
 
-  # Empty until the first push; then drop this line and require the CI gate.
-  initialized = false
+  branch_protection = {
+    required_status_checks = {
+      contexts = ["ci / gate", "lint / gate"]
+    }
+  }
 }
 
 # Default community health files (SECURITY.md, ...) for every repo without its own.
