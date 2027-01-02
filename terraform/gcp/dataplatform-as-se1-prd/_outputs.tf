@@ -6,3 +6,12 @@ output "data_platform_ci" {
     service_account            = google_service_account.gha_data_platform.email
   }
 }
+
+output "invest_ci" {
+  description = "Values for invest's daily workflow; the github stack sets them as invest's repository variables."
+  value = {
+    workload_identity_provider = google_iam_workload_identity_pool_provider.invest.name
+    service_account            = google_service_account.gha_invest.email
+    bucket                     = google_storage_bucket.invest.name
+  }
+}

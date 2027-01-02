@@ -54,3 +54,10 @@ variable "sigma_studio_telegram" {
   default     = null
   description = "sigma-studio's preview notifications: JSON {\"token\": bot token from @BotFather, \"chat_id\": the owner's chat} (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
 }
+
+variable "invest_telegram" {
+  type        = string
+  sensitive   = true
+  default     = null
+  description = "invest's bot: JSON {\"token\": bot token from @BotFather, \"chat_id\": the owner's chat} (set in secrets/github.tfvars.json: make secrets-edit STACK=terraform/github)"
+}

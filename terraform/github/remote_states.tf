@@ -6,7 +6,7 @@
 # variables and secrets built from them are left out.
 
 # Keyless BigQuery access for data-platform's workflows (WIF provider and
-# service account).
+# service account), and invest's private bucket.
 data "terraform_remote_state" "dataplatform" {
   backend = "gcs"
 
@@ -17,6 +17,7 @@ data "terraform_remote_state" "dataplatform" {
 
   defaults = {
     data_platform_ci = null
+    invest_ci        = null
   }
 }
 
