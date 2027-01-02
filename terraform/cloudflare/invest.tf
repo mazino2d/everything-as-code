@@ -8,7 +8,7 @@
 
 resource "cloudflare_pages_project" "invest" {
   account_id        = var.cloudflare_account_id
-  name              = "invest-dashboard"
+  name              = "mazino-invest"
   production_branch = "main"
 }
 
