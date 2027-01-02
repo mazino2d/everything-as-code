@@ -85,7 +85,8 @@ data "terraform_remote_state" "simsplit_dev" {
   }
 }
 
-# Workers deploy token and Realtime SFU app for a3spy.
+# Workers deploy token and Realtime SFU app for a3spy, Pages projects and deploy tokens for the
+# data-platform and invest dashboards.
 data "terraform_remote_state" "cloudflare" {
   backend = "gcs"
 
@@ -99,6 +100,7 @@ data "terraform_remote_state" "cloudflare" {
     workers_deployer_tokens = {}
     dashboard               = null
     dashboard_dev           = null
+    invest_dashboard        = null
     realtime_apps           = {}
   }
 }
@@ -106,6 +108,7 @@ data "terraform_remote_state" "cloudflare" {
 locals {
   cloudflare_account_id      = try(data.terraform_remote_state.cloudflare.outputs.account_id, null)
   data_platform_dashboard    = data.terraform_remote_state.cloudflare.outputs.dashboard
+  invest_dashboard           = data.terraform_remote_state.cloudflare.outputs.invest_dashboard
   a3spy_cloudflare_api_token = lookup(data.terraform_remote_state.cloudflare.outputs.workers_deployer_tokens, "a3spy", null)
   a3spy_realtime_app         = lookup(data.terraform_remote_state.cloudflare.outputs.realtime_apps, "a3spy", null)
   sim_split_environment_variables = {
